@@ -1,0 +1,13 @@
+* text=auto
+*.bat text eol=crlf
+*.ini text eol=crlf
+*.md text eol=lf
+*.mjs text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.html text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.dll binary
+*.png binary
+*.zip binary

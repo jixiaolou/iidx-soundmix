@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IIDX 34 ZENRAI · 选自你的游戏文件试听待机 BGM</title>
+<style>
+:root{color-scheme:light;--ink:#1b2430;--muted:#566373;--line:#dce3ea;--paper:#f4f6f8;--card:#fff;--accent:#185c8f;--accent-soft:#eaf3f9;--good:#17633d;--warn:#7a4d06;--warn-bg:#fff7e8;--bad:#9a2c2c;--bad-bg:#fff1f1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Microsoft YaHei UI","Segoe UI",sans-serif}main{max-width:1060px;margin:0 auto;padding:48px 24px 72px}
+header{padding:8px 0 24px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}h1{font-size:clamp(26px,4vw,38px);line-height:1.25;letter-spacing:-.02em;margin:0 0 12px;font-weight:700}header p{max-width:850px;color:var(--muted);margin:0 0 8px}.en{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.callout{background:var(--warn-bg);border:1px solid #eed9ae;border-radius:12px;padding:15px 18px;margin:24px 0;color:#563608}.callout strong{color:var(--warn)}.callout p{margin:5px 0}
+.source-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0 0;box-shadow:0 1px 2px rgba(20,35,50,.035)}.source-panel h2{font-size:18px;line-height:1.45;margin:0 0 4px}.source-panel p{margin:0 0 10px;color:var(--muted);font-size:14px}.source-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.primary:hover{background:#124a73;border-color:#124a73;color:#fff}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:8px 14px;font:inherit;font-weight:600}button:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,summary:focus-visible,audio:focus-visible{outline:3px solid rgba(24,92,143,.38);outline-offset:2px}button:disabled{cursor:wait;opacity:.62}
+section{margin-top:36px}.section-lead{color:var(--muted);margin:0 0 16px}h2{font-size:21px;line-height:1.4;margin:0 0 6px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.track{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;box-shadow:0 1px 2px rgba(20,35,50,.035);scroll-margin-top:16px}.track.is-default{border-color:#b8d6e8;box-shadow:inset 0 3px 0 #3d8fbd,0 1px 2px rgba(20,35,50,.035)}
+.track-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:10px}.title-wrap{min-width:0}.id{flex:none;min-width:38px;text-align:center;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;border-radius:7px;padding:4px 6px}h3{font:600 14px/1.45 Consolas,"Microsoft YaHei UI",monospace;margin:0;overflow-wrap:anywhere}.hint{color:var(--muted);font-size:13px;margin:4px 0 0}.dir{margin-left:auto;white-space:nowrap;color:var(--muted);font:12px Consolas,monospace;border:1px solid var(--line);padding:2px 6px;border-radius:6px}.default-badge{flex:none;margin-left:auto;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}.default-badge+.dir{margin-left:0}
+.aliases{background:var(--accent-soft);border-radius:9px;padding:10px 12px;margin:2px 0 12px;font-size:13px}.aliases strong{color:var(--accent)}.aliases ul{margin:6px 0;padding-left:18px}.aliases li{margin:3px 0;overflow-wrap:anywhere}.aliases code{font:12px Consolas,monospace}.sub{color:var(--muted);margin-left:7px}
+.action-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 8px}.load-btn{white-space:nowrap}.status{font-size:13px;color:var(--muted);min-width:0;overflow-wrap:anywhere}.status.busy{color:var(--accent)}.status.ok{color:var(--good)}.status.error{color:var(--bad)}.track:has(.status.error){border-color:#e6bcbc}[hidden]{display:none!important}audio{display:block;width:100%;height:40px;margin:6px 0 4px}
+.meta,.path,details,.source-status{font-size:12.5px;color:var(--muted)}.source-status{font-weight:400;overflow-wrap:anywhere}.source-status.error{color:var(--bad)}.source-status.ok{color:var(--good)}details{margin-top:10px;border-top:1px solid #edf0f3;padding-top:9px}summary{cursor:pointer;color:var(--muted)}.path{margin:8px 0 4px;overflow-wrap:anywhere}code{font:12.5px Consolas,monospace;overflow-wrap:anywhere}.hash{font-size:11.5px}
+footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}footer p{max-width:860px;margin:5px 0}footer strong{color:var(--ink)}.noscript{padding:12px;border:1px solid #e6bcbc;border-radius:8px;color:var(--bad);background:var(--bad-bg)}
+@media(max-width:760px){main{padding:30px 16px 52px}.grid{grid-template-columns:1fr}.track{padding:15px;scroll-margin-top:8px}.track-head{flex-wrap:wrap}.default-badge{margin-left:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><main>
+<header><p class="eyebrow">Beatmania IIDX 34 ZENRAI · Local resource audition</p><h1>用你自己的游戏文件，听清是哪一段 BGM</h1>
+<p>先确认你听到的是哪一段，再决定插件要拦谁。<strong>本仓库不附带任何游戏音频。</strong>页面只保留候选的相对路径和资料，播放时从你选择的游戏目录读取自己的文件，在浏览器内解码，不会上传，也不会写回游戏。</p>
+<p class="en" lang="en">No game audio is bundled. This page maps candidate paths to the files in your own installation, decodes them in your browser, and never uploads or modifies them.</p>
+<div class="chips"><span class="chip">原始候选 27 个文件</span><span class="chip">16 个主候选 + 7 段 preview 变体 = 23 张试听卡</span><span class="chip">零音频随仓库分发</span><span class="chip">本地解码 · 不联网</span></div></header>
+<div class="callout"><p><strong>怎么听 / How to listen：</strong>先播 A 组，再听 B 组名称带 <code>_preview</code> 的变体。同一时间只播放一段。记下卡片编号（如 <code>A13</code>）或资源名，再去 <code>iidx-soundmix.ini</code> 选对应的预设。preview 是否会在实际界面播放仅凭文件不能确认。</p><p class="en" lang="en">Start with group A, then try the preview variants in B. Only one clip plays at a time. Note the card ID and use the matching INI preset. Filename facts do not prove where a preview sound is used.</p></div>
+<noscript><p class="noscript">这个工具需要 JavaScript 来读取你在本机选择的文件并解码 SD9。请启用 JavaScript；游戏文件不会离开本机。 / This local tool needs JavaScript to read the files you select and decode SD9. No game files leave your machine.</p></noscript>
+<section class="source-panel" aria-labelledby="source-title"><h2 id="source-title">第一步：让页面找到你的游戏文件 <span class="en">/ Step 1: give the page access to your own files</span></h2>
+<p>把 <code>audition.html</code> 放在游戏根目录（与 <code>data</code>、<code>bm2dx.dll</code> 同级）最方便。直接双击打开时，点下面按钮并选择<strong>游戏根目录</strong>或其中的 <strong><code>data</code> 文件夹</strong>。页面按 <code>data/sound/system/…</code> 路径匹配，不会上传任何文件。</p>
+<p class="en" lang="en">Put <code>audition.html</code> at the game root, beside <code>data</code>. When opened by double-click, choose your game root or its <code>data</code> folder below. Matching uses the relative <code>data/sound/system/…</code> paths; nothing is uploaded.</p>
+<div class="source-row"><button type="button" class="primary" id="pick-folder">选择 data 文件夹 / Choose data folder</button><input type="file" id="folder-input" webkitdirectory directory multiple hidden><span class="source-status" id="source-status" role="status" aria-live="polite"></span></div></section>
+<div class="toolbar"><button type="button" id="stop-all">停止全部并回到开头 / Stop all</button><span class="meta">首次播放某段时才读取、解码对应文件；其他候选只显示资料。</span></div>
+<section id="primary"><h2>A 组 · 先听：名称不带 preview</h2><p class="section-lead">16 个资源文件，解码后是 16 段彼此不同的声音。先按当前模式找，再试 <code>l0</code>–<code>l3</code>；同一层的 <code>system/0</code> 与 <code>system/1</code> 相邻，方便对比。</p><div class="grid">
+<article class="track" id="A01">
+<div class="track-head"><span class="id">A01</span><div class="title-wrap"><h3>syssd_bgm_default_standard</h3><p class="hint">STANDARD 模式选曲 BGM</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A01">载入并播放 / Load &amp; play</button><span class="status" id="status-A01" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A01 syssd_bgm_default_standard — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_standard.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ STANDARD<br>23.28 秒 / s · 原始 / original 1052 KiB · SHA-256 <code class="hash">8a5e3541f01ac5ce48a742707a214f14ee05a370e9b9c516d44a60af653c7987</code></p></details>
+</article>
+<article class="track" id="A02">
+<div class="track-head"><span class="id">A02</span><div class="title-wrap"><h3>syssd_bgm_default_free</h3><p class="hint">FREE 模式选曲 BGM</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A02">载入并播放 / Load &amp; play</button><span class="status" id="status-A02" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A02 syssd_bgm_default_free — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_free.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ FREE<br>12.39 秒 / s · 原始 / original 560 KiB · SHA-256 <code class="hash">33ad28cd7a7ae69d6c40c948ec5c40e3037f76e0151d5d8989c4476a76c18e06</code></p></details>
+</article>
+<article class="track" id="A03">
+<div class="track-head"><span class="id">A03</span><div class="title-wrap"><h3>syssd_bgm_default_p_free</h3><p class="hint">P-FREE 模式选曲 BGM</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A03">载入并播放 / Load &amp; play</button><span class="status" id="status-A03" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A03 syssd_bgm_default_p_free — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_p_free.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ P-FREE<br>14.60 秒 / s · 原始 / original 660 KiB · SHA-256 <code class="hash">303491525f3944f2e4608604dd3288a302d651b254d5768060fba0911d59a100</code></p></details>
+</article>
+<article class="track" id="A04">
+<div class="track-head"><span class="id">A04</span><div class="title-wrap"><h3>syssd_bgm_default_dani</h3><p class="hint">段位认定模式选曲 BGM</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A04">载入并播放 / Load &amp; play</button><span class="status" id="status-A04" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A04 syssd_bgm_default_dani — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_dani.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ 段位認定<br>12.00 秒 / s · 原始 / original 542 KiB · SHA-256 <code class="hash">378918f1e6743ca556608a52d6cae196ad1130bed44892a22317317a4aa7e213</code></p></details>
+</article>
+<article class="track" id="A05">
+<div class="track-head"><span class="id">A05</span><div class="title-wrap"><h3>syssd_bgm_default_stepup</h3><p class="hint">STEPUP 模式选曲 BGM</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A05">载入并播放 / Load &amp; play</button><span class="status" id="status-A05" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A05 syssd_bgm_default_stepup — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_stepup.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ STEPUP<br>28.23 秒 / s · 原始 / original 1276 KiB · SHA-256 <code class="hash">0589a0c99ed33ba35edacbe451b767ffe39ec5b9e9c932e5774584d5b00011aa</code></p></details>
+</article>
+<article class="track" id="A06">
+<div class="track-head"><span class="id">A06</span><div class="title-wrap"><h3>syssd_bgm_default_hazard</h3><p class="hint">HAZARD 模式选曲 BGM</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A06">载入并播放 / Load &amp; play</button><span class="status" id="status-A06" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A06 syssd_bgm_default_hazard — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_hazard.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ HAZARD<br>28.24 秒 / s · 原始 / original 1276 KiB · SHA-256 <code class="hash">3224f3b0a3edcb4743d061fef5426c7593eb6eedc96f3a434f22f198c6922829</code></p></details>
+</article>
+<article class="track" id="A07">
+<div class="track-head"><span class="id">A07</span><div class="title-wrap"><h3>syssd_bgm_default_arena</h3><p class="hint">ARENA 模式选曲 BGM</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A07">载入并播放 / Load &amp; play</button><span class="status" id="status-A07" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A07 syssd_bgm_default_arena — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_arena.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ ARENA<br>11.04 秒 / s · 原始 / original 499 KiB · SHA-256 <code class="hash">546c3d929b06e737887b3061f67f2733956283d234e49e4abc4e53f12c07db77</code></p></details>
+</article>
+<article class="track" id="A08">
+<div class="track-head"><span class="id">A08</span><div class="title-wrap"><h3>syssd_bgm_default_bpl_battle</h3><p class="hint">BPL BATTLE 模式选曲 BGM</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A08">载入并播放 / Load &amp; play</button><span class="status" id="status-A08" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A08 syssd_bgm_default_bpl_battle — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_bpl_battle.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ BPL BATTLE<br>27.43 秒 / s · 原始 / original 1240 KiB · SHA-256 <code class="hash">6e0b82cb6351ce49a334a75dd6a941881c3820a255a23e6091ca4580258a6e86</code></p></details>
+</article>
+<article class="track" id="A09">
+<div class="track-head"><span class="id">A09</span><div class="title-wrap"><h3>syssd_bgm_default_l0</h3><p class="hint">默认系统选曲 BGM · 层 00</p></div><span class="dir">system/0</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A09">载入并播放 / Load &amp; play</button><span class="status" id="status-A09" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A09 syssd_bgm_default_l0 — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/0/syssd_bgm_default_l0.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭレイヤー00<br>21.94 秒 / s · 原始 / original 992 KiB · SHA-256 <code class="hash">cfb7c05ac6d3cade31fd527eeac66897f4ac18d21fce6d649e61822c8023e22f</code></p></details>
+</article>
+<article class="track" id="A10">
+<div class="track-head"><span class="id">A10</span><div class="title-wrap"><h3>syssd_bgm_default_l0</h3><p class="hint">默认系统选曲 BGM · 层 00</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A10">载入并播放 / Load &amp; play</button><span class="status" id="status-A10" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A10 syssd_bgm_default_l0 — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_l0.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭレイヤー00<br>21.70 秒 / s · 原始 / original 981 KiB · SHA-256 <code class="hash">87964c523b62f9493dfafe6a925bf76a9daa89749827c31ceeb2472c9259220a</code></p></details>
+</article>
+<article class="track" id="A11">
+<div class="track-head"><span class="id">A11</span><div class="title-wrap"><h3>syssd_bgm_default_l1</h3><p class="hint">默认系统选曲 BGM · 层 01</p></div><span class="dir">system/0</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A11">载入并播放 / Load &amp; play</button><span class="status" id="status-A11" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A11 syssd_bgm_default_l1 — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/0/syssd_bgm_default_l1.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭレイヤー01<br>21.94 秒 / s · 原始 / original 992 KiB · SHA-256 <code class="hash">087679342a4e3ad4b81e5a6acaff96ef19e4f074022be2c6cb0b460dbef503a2</code></p></details>
+</article>
+<article class="track" id="A12">
+<div class="track-head"><span class="id">A12</span><div class="title-wrap"><h3>syssd_bgm_default_l1</h3><p class="hint">默认系统选曲 BGM · 层 01</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A12">载入并播放 / Load &amp; play</button><span class="status" id="status-A12" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A12 syssd_bgm_default_l1 — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_l1.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭレイヤー01<br>21.70 秒 / s · 原始 / original 981 KiB · SHA-256 <code class="hash">20dfcaf954061d1fe6488825ecc6e2e41a5a5ef07c6fb4bad6967d05741abfca</code></p></details>
+</article>
+<article class="track is-default" id="A13">
+<div class="track-head"><span class="id">A13</span><div class="title-wrap"><h3>syssd_bgm_default_l2</h3><p class="hint">默认系统选曲 BGM · 层 02</p></div><span class="default-badge">默认启用 · 30%</span><span class="dir">system/0</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A13">载入并播放 / Load &amp; play</button><span class="status" id="status-A13" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A13 syssd_bgm_default_l2 — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/0/syssd_bgm_default_l2.sd9</code></p><p class="meta">未列出该条目（名称来自资源文件与程序内标识） / Not listed in the sound table (name comes from the resource file and in-program identifier)<br>22.63 秒 / s · 原始 / original 1023 KiB · SHA-256 <code class="hash">e3e83e0a6251106b87d3c1eeebf6812fa9d3549d005480eb2525d590edb8b330</code></p></details>
+</article>
+<article class="track" id="A14">
+<div class="track-head"><span class="id">A14</span><div class="title-wrap"><h3>syssd_bgm_default_l2</h3><p class="hint">默认系统选曲 BGM · 层 02</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A14">载入并播放 / Load &amp; play</button><span class="status" id="status-A14" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A14 syssd_bgm_default_l2 — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_l2.sd9</code></p><p class="meta">未列出该条目（名称来自资源文件与程序内标识） / Not listed in the sound table (name comes from the resource file and in-program identifier)<br>23.05 秒 / s · 原始 / original 1042 KiB · SHA-256 <code class="hash">bde0acd06967041e19795e979a608abaa9d2a91a16030efa9b6a1de1c8da9a36</code></p></details>
+</article>
+<article class="track is-default" id="A15">
+<div class="track-head"><span class="id">A15</span><div class="title-wrap"><h3>syssd_bgm_default_l3</h3><p class="hint">默认系统选曲 BGM · 层 03</p></div><span class="default-badge">默认启用 · 30%</span><span class="dir">system/0</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A15">载入并播放 / Load &amp; play</button><span class="status" id="status-A15" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A15 syssd_bgm_default_l3 — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/0/syssd_bgm_default_l3.sd9</code></p><p class="meta">未列出该条目（名称来自资源文件与程序内标识） / Not listed in the sound table (name comes from the resource file and in-program identifier)<br>21.94 秒 / s · 原始 / original 992 KiB · SHA-256 <code class="hash">0ff4de0706d5b3bf36ba0d06db5058736d221e640a93cff644a12475a6189734</code></p></details>
+</article>
+<article class="track" id="A16">
+<div class="track-head"><span class="id">A16</span><div class="title-wrap"><h3>syssd_bgm_default_l3</h3><p class="hint">默认系统选曲 BGM · 层 03</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="A16">载入并播放 / Load &amp; play</button><span class="status" id="status-A16" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="A16 syssd_bgm_default_l3 — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_l3.sd9</code></p><p class="meta">未列出该条目（名称来自资源文件与程序内标识） / Not listed in the sound table (name comes from the resource file and in-program identifier)<br>21.70 秒 / s · 原始 / original 981 KiB · SHA-256 <code class="hash">fa75888e9e88c366c79086dd389b954e7085d9c1dad20fc808b3dbf794c46c54</code></p></details>
+</article>
+</div></section>
+<section id="preview"><h2>B 组 · 备选：名称带 preview 的变体</h2><p class="section-lead">11 个资源文件，解码后只有 7 段不同的声音。解码结果相同的资源合在一张卡片里；它们是否会在你停留的界面播放，仅凭文件不能确认，因此默认 INI 没有把它们设为预设。</p><div class="grid">
+<article class="track" id="B01">
+<div class="track-head"><span class="id">B01</span><div class="title-wrap"><h3>syssd_bgm_default_standard_preview</h3><p class="hint">STANDARD 模式选曲 BGM · preview 变体</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="B01">载入并播放 / Load &amp; play</button><span class="status" id="status-B01" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="B01 syssd_bgm_default_standard_preview — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_standard_preview.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ STANDARD preview<br>24.27 秒 / s · 原始 / original 1097 KiB · SHA-256 <code class="hash">571a33b3a45574bc273de899e10efa1f8ff398cd58a7e24da96bc42a4ed013b2</code></p></details>
+</article>
+<article class="track" id="B02">
+<div class="track-head"><span class="id">B02</span><div class="title-wrap"><h3>syssd_bgm_default_free_preview</h3><p class="hint">FREE 模式选曲 BGM · preview 变体</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="B02">载入并播放 / Load &amp; play</button><span class="status" id="status-B02" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="B02 syssd_bgm_default_free_preview — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_free_preview.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ FREE preview<br>25.78 秒 / s · 原始 / original 1165 KiB · SHA-256 <code class="hash">cbe7048f6e66c7b0268fb3ca5ab14b0d3a992101c6f8c2ad8878bdae3f2d841e</code></p></details>
+</article>
+<article class="track" id="B03">
+<div class="track-head"><span class="id">B03</span><div class="title-wrap"><h3>syssd_bgm_default_p_free_preview</h3><p class="hint">P-FREE 模式选曲 BGM · preview 变体</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="B03">载入并播放 / Load &amp; play</button><span class="status" id="status-B03" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="B03 syssd_bgm_default_p_free_preview — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_p_free_preview.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ P-FREE preview<br>27.68 秒 / s · 原始 / original 1251 KiB · SHA-256 <code class="hash">c80d8d2e71773041e965f5f900788d771d5ebc2905e1460f9cc0d34600e9f627</code></p></details>
+</article>
+<article class="track" id="B04">
+<div class="track-head"><span class="id">B04</span><div class="title-wrap"><h3>syssd_bgm_default_hazard_preview</h3><p class="hint">HAZARD 模式选曲 BGM · preview 变体</p></div><span class="dir">system/1</span></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="B04">载入并播放 / Load &amp; play</button><span class="status" id="status-B04" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="B04 syssd_bgm_default_hazard_preview — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_hazard_preview.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ HAZARD preview<br>29.24 秒 / s · 原始 / original 1321 KiB · SHA-256 <code class="hash">50583d4402e59b4277a6cfc01b9dd195988dea4e03ef1996bffd2e42dc81b81d</code></p></details>
+</article>
+<article class="track" id="B05">
+<div class="track-head"><span class="id">B05</span><div class="title-wrap"><h3>syssd_bgm_default_dani_preview</h3><p class="hint">段位认定模式选曲 BGM · preview 变体</p></div><span class="dir">system/1</span></div>
+<div class="aliases"><strong>同一段解码声音还有这些资源名 / Same decoded audio, also found as:</strong><ul>
+<li><code>data/sound/system/1/syssd_bgm_default_p_dani_preview.sd9</code><span class="sub">P-段位认定相关条目 · preview 变体</span></li>
+</ul></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="B05">载入并播放 / Load &amp; play</button><span class="status" id="status-B05" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="B05 syssd_bgm_default_dani_preview — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_dani_preview.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ 段位認定 preview<br>25.00 秒 / s · 原始 / original 1130 KiB · SHA-256 <code class="hash">ffb07cb5026d04d73c4bcde0de696977925c3cd97b864ba7180bf9c5408ae7eb</code></p></details>
+</article>
+<article class="track" id="B06">
+<div class="track-head"><span class="id">B06</span><div class="title-wrap"><h3>syssd_bgm_default_stepup_preview</h3><p class="hint">STEPUP 模式选曲 BGM · preview 变体</p></div><span class="dir">system/1</span></div>
+<div class="aliases"><strong>同一段解码声音还有这些资源名 / Same decoded audio, also found as:</strong><ul>
+<li><code>data/sound/system/1/syssd_bgm_default_p_stepup_preview.sd9</code><span class="sub">P-STEPUP 相关条目 · preview 变体</span></li>
+</ul></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="B06">载入并播放 / Load &amp; play</button><span class="status" id="status-B06" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="B06 syssd_bgm_default_stepup_preview — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_stepup_preview.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ STEPUP preview<br>29.24 秒 / s · 原始 / original 1321 KiB · SHA-256 <code class="hash">9b9231696a6dab97eeb104eafe5dd9b62212f74313343a4106bd266de2c31e9f</code></p></details>
+</article>
+<article class="track" id="B07">
+<div class="track-head"><span class="id">B07</span><div class="title-wrap"><h3>syssd_bgm_default_arena_preview</h3><p class="hint">ARENA 模式选曲 BGM · preview 变体</p></div><span class="dir">system/1</span></div>
+<div class="aliases"><strong>同一段解码声音还有这些资源名 / Same decoded audio, also found as:</strong><ul>
+<li><code>data/sound/system/1/syssd_bgm_default_bpl_battle_preview.sd9</code><span class="sub">BPL BATTLE 模式选曲 BGM · preview 变体</span></li>
+<li><code>data/sound/system/1/syssd_bgm_default_p_arena_preview.sd9</code><span class="sub">P-ARENA 相关条目 · preview 变体</span></li>
+</ul></div>
+<div class="action-row"><button type="button" class="load-btn" data-group="B07">载入并播放 / Load &amp; play</button><span class="status" id="status-B07" role="status" aria-live="polite">尚未载入 · Not loaded</span></div>
+<audio controls preload="none" hidden aria-label="B07 syssd_bgm_default_arena_preview — 从本机游戏文件解码 / decoded from local game files"></audio>
+<details><summary>精确来源与校验 / Exact source &amp; checksum</summary><p class="path"><code>data/sound/system/1/syssd_bgm_default_arena_preview.sd9</code></p><p class="meta">声音表注释 / Sound-table label: デフォルトシステム選曲ＢＧＭ ARENA preview<br>23.07 秒 / s · 原始 / original 1043 KiB · SHA-256 <code class="hash">7fbeba76dfed3e755df1b5fd7b994edcc5cc80d4e2efa87ae9f9e20374aaee72</code></p></details>
+</article>
+</div></section>
+<footer><p><strong>隐私与边界 / Privacy &amp; scope：</strong>这是纯本地工具，不依赖 <code>preview/</code>、不包含 MP3/游戏音频、不请求外部资源。它只支持本页候选所用的 SD9 壳内 4-bit 微软 ADPCM。解码得到 PCM 仅在当前页面的内存中播放，关闭或刷新页面即消失。</p><p lang="en">A local-only decoder for the 4-bit Microsoft ADPCM audio inside SD9 files used by these candidates. Decoded PCM lives only in this page's memory and disappears on refresh. No network requests are made for your audio.</p></footer>
+</main>
+<script id="iidx-adpcm-decoder">
+(function (root) {
+  "use strict";
+  // Decoder for the user's own SD9-wrapped RIFF/WAVE MS-ADPCM 4-bit audio.
+  // No network access, no storage, and no game files are modified.
+  const ADAPT = [230,230,230,230,307,409,512,614,768,614,512,409,307,230,230,230];
+  function fourcc(bytes, off) { return String.fromCharCode(bytes[off],bytes[off+1],bytes[off+2],bytes[off+3]); }
+  function findRiff(bytes) {
+    const limit = Math.min(bytes.length - 12, 128);
+    for (let i = 0; i <= limit; i++) {
+      if (bytes[i]===82 && bytes[i+1]===73 && bytes[i+2]===70 && bytes[i+3]===70) return i;
+    }
+    throw new Error("SD9: RIFF header not found");
+  }
+  function decodeSd9(input) {
+    if (!(input instanceof Uint8Array)) input = new Uint8Array(input);
+    const bytes = input, len = bytes.length;
+    if (len < 32) throw new Error("SD9: file is too short");
+    if (bytes[0] !== 83 || bytes[1] !== 68 || bytes[2] !== 57 || bytes[3] !== 0) throw new Error("SD9: missing Konami SD9 wrapper");
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const riff = findRiff(bytes);
+    if (fourcc(bytes, riff + 8) !== "WAVE") throw new Error("WAVE: missing WAVE signature");
+    let pos = riff + 12, fmt = -1, fmtSize = 0, dataStart = -1, dataSize = 0;
+    while (pos + 8 <= len) {
+      const id = fourcc(bytes, pos), size = view.getUint32(pos + 4, true), body = pos + 8;
+      if (body + size > len) throw new Error("WAVE: truncated " + id + " chunk");
+      if (id === "fmt ") { if (fmtSize) throw new Error("WAVE: duplicate fmt chunk"); fmt = body; fmtSize = size; }
+      else if (id === "data") { if (dataStart >= 0) throw new Error("WAVE: duplicate data chunk"); dataStart = body; dataSize = size; }
+      pos = body + size + (size & 1);
+    }
+    if (fmt < 0 || dataStart < 0) throw new Error("WAVE: fmt or data chunk missing");
+    if (fmtSize < 22) throw new Error("MS-ADPCM: fmt chunk is too short");
+    const formatTag = view.getUint16(fmt, true), channels = view.getUint16(fmt + 2, true);
+    const sampleRate = view.getUint32(fmt + 4, true), blockAlign = view.getUint16(fmt + 12, true);
+    const bits = view.getUint16(fmt + 14, true), declaredSpb = view.getUint16(fmt + 18, true), numCoef = view.getUint16(fmt + 20, true);
+    if (formatTag !== 2 || bits !== 4) throw new Error("MS-ADPCM: only 4-bit Microsoft ADPCM is supported");
+    if (channels !== 1 && channels !== 2) throw new Error("MS-ADPCM: only mono or stereo is supported");
+    if (!sampleRate || numCoef < 1 || fmtSize < 22 + numCoef * 4) throw new Error("MS-ADPCM: invalid fmt parameters");
+    const headerBytes = 7 * channels, remaining = blockAlign - headerBytes;
+    if (blockAlign < headerBytes + 1) throw new Error("MS-ADPCM: invalid block alignment");
+    const maxSpb = 2 + Math.floor(remaining * 2 / channels);
+    const samplesPerBlock = declaredSpb || maxSpb;
+    if (samplesPerBlock < 2 || samplesPerBlock > maxSpb) throw new Error("MS-ADPCM: invalid samples-per-block value");
+    if (!dataSize || dataSize % blockAlign !== 0) throw new Error("MS-ADPCM: data is not a whole number of blocks");
+    const blocks = dataSize / blockAlign, frames = blocks * samplesPerBlock;
+    if (frames > 44100 * 60 * 30) throw new Error("MS-ADPCM: audio is unexpectedly long for this tool");
+    const coef1 = new Int16Array(numCoef), coef2 = new Int16Array(numCoef);
+    for (let i = 0; i < numCoef; i++) { coef1[i] = view.getInt16(fmt + 22 + i * 4, true); coef2[i] = view.getInt16(fmt + 24 + i * 4, true); }
+    const pcm = new Int16Array(frames * channels);
+    const predictor = new Uint8Array(channels), delta = new Int32Array(channels), s1 = new Int32Array(channels), s2 = new Int32Array(channels);
+    for (let b = 0; b < blocks; b++) {
+      const base = dataStart + b * blockAlign;
+      for (let c = 0; c < channels; c++) { predictor[c] = bytes[base + c]; if (predictor[c] >= numCoef) throw new Error("MS-ADPCM: invalid predictor index in block " + b); }
+      for (let c = 0; c < channels; c++) delta[c] = view.getInt16(base + channels + c * 2, true);
+      for (let c = 0; c < channels; c++) s1[c] = view.getInt16(base + channels * 3 + c * 2, true);
+      for (let c = 0; c < channels; c++) s2[c] = view.getInt16(base + channels * 5 + c * 2, true);
+      const out = b * samplesPerBlock * channels;
+      for (let c = 0; c < channels; c++) { pcm[out + c] = s2[c]; pcm[out + channels + c] = s1[c]; }
+      const p = base + headerBytes;
+      function decodeNibble(nibble, c, index) {
+        const signed = nibble >= 8 ? nibble - 16 : nibble;
+        let value = Math.trunc((s1[c] * coef1[predictor[c]] + s2[c] * coef2[predictor[c]]) / 256) + signed * delta[c];
+        if (value > 32767) value = 32767; else if (value < -32768) value = -32768;
+        s2[c] = s1[c]; s1[c] = value;
+        let next = (ADAPT[nibble] * delta[c]) >> 8; if (next < 16) next = 16; delta[c] = next;
+        pcm[out + (index + 2) * channels + c] = value;
+      }
+      const newCount = samplesPerBlock - 2;
+      if (channels === 2) {
+        for (let i = 0; i < newCount; i++) { const byte = bytes[p + i]; decodeNibble(byte >> 4, 0, i); decodeNibble(byte & 15, 1, i); }
+      } else {
+        for (let i = 0; i < newCount; i++) { const byte = bytes[p + (i >> 1)]; decodeNibble((i & 1) ? (byte & 15) : (byte >> 4), 0, i); }
+      }
+    }
+    return { channels, sampleRate, frames, blocks, samplesPerBlock, pcm };
+  }
+  function putText(view, off, text) { for (let i = 0; i < text.length; i++) view.setUint8(off + i, text.charCodeAt(i)); }
+  function pcmToWav(pcm, channels, sampleRate) {
+    const dataBytes = pcm.byteLength, out = new ArrayBuffer(44 + dataBytes), view = new DataView(out);
+    putText(view, 0, "RIFF"); view.setUint32(4, 36 + dataBytes, true); putText(view, 8, "WAVE");
+    putText(view, 12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, channels, true);
+    view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * channels * 2, true); view.setUint16(32, channels * 2, true); view.setUint16(34, 16, true);
+    putText(view, 36, "data"); view.setUint32(40, dataBytes, true);
+    new Uint8Array(out, 44).set(new Uint8Array(pcm.buffer, pcm.byteOffset, pcm.byteLength));
+    return out;
+  }
+  root.IidxAdpcm = Object.freeze({ decodeSd9, pcmToWav });
+})(typeof globalThis !== "undefined" ? globalThis : window);
+
+</script>
+<script>window.AUDITION_DATA = {"schema":1,"summary":{"files":27,"primary":16,"previewFiles":11,"previewSounds":7,"cards":23},"groups":[{"id":"A01","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_standard.sd9","name":"syssd_bgm_default_standard","dir":"1","hint":"STANDARD 模式选曲 BGM","label":"デフォルトシステム選曲ＢＧＭ STANDARD","duration":23.277,"bytes":1077114,"sha256":"8a5e3541f01ac5ce48a742707a214f14ee05a370e9b9c516d44a60af653c7987"}]},{"id":"A02","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_free.sd9","name":"syssd_bgm_default_free","dir":"1","hint":"FREE 模式选曲 BGM","label":"デフォルトシステム選曲ＢＧＭ FREE","duration":12.388,"bytes":573306,"sha256":"33ad28cd7a7ae69d6c40c948ec5c40e3037f76e0151d5d8989c4476a76c18e06"}]},{"id":"A03","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_p_free.sd9","name":"syssd_bgm_default_p_free","dir":"1","hint":"P-FREE 模式选曲 BGM","label":"デフォルトシステム選曲ＢＧＭ P-FREE","duration":14.596,"bytes":675450,"sha256":"303491525f3944f2e4608604dd3288a302d651b254d5768060fba0911d59a100"}]},{"id":"A04","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_dani.sd9","name":"syssd_bgm_default_dani","dir":"1","hint":"段位认定模式选曲 BGM","label":"デフォルトシステム選曲ＢＧＭ 段位認定","duration":12.001,"bytes":555386,"sha256":"378918f1e6743ca556608a52d6cae196ad1130bed44892a22317317a4aa7e213"}]},{"id":"A05","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_stepup.sd9","name":"syssd_bgm_default_stepup","dir":"1","hint":"STEPUP 模式选曲 BGM","label":"デフォルトシステム選曲ＢＧＭ STEPUP","duration":28.234,"bytes":1306490,"sha256":"0589a0c99ed33ba35edacbe451b767ffe39ec5b9e9c932e5774584d5b00011aa"}]},{"id":"A06","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_hazard.sd9","name":"syssd_bgm_default_hazard","dir":"1","hint":"HAZARD 模式选曲 BGM","label":"デフォルトシステム選曲ＢＧＭ HAZARD","duration":28.24,"bytes":1306746,"sha256":"3224f3b0a3edcb4743d061fef5426c7593eb6eedc96f3a434f22f198c6922829"}]},{"id":"A07","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_arena.sd9","name":"syssd_bgm_default_arena","dir":"1","hint":"ARENA 模式选曲 BGM","label":"デフォルトシステム選曲ＢＧＭ ARENA","duration":11.038,"bytes":510842,"sha256":"546c3d929b06e737887b3061f67f2733956283d234e49e4abc4e53f12c07db77"}]},{"id":"A08","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_bpl_battle.sd9","name":"syssd_bgm_default_bpl_battle","dir":"1","hint":"BPL BATTLE 模式选曲 BGM","label":"デフォルトシステム選曲ＢＧＭ BPL BATTLE","duration":27.432,"bytes":1269370,"sha256":"6e0b82cb6351ce49a334a75dd6a941881c3820a255a23e6091ca4580258a6e86"}]},{"id":"A09","role":"primary","resources":[{"path":"data/sound/system/0/syssd_bgm_default_l0.sd9","name":"syssd_bgm_default_l0","dir":"0","hint":"默认系统选曲 BGM · 层 00","label":"デフォルトシステム選曲ＢＧＭレイヤー00","duration":21.943,"bytes":1015418,"sha256":"cfb7c05ac6d3cade31fd527eeac66897f4ac18d21fce6d649e61822c8023e22f"}]},{"id":"A10","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_l0.sd9","name":"syssd_bgm_default_l0","dir":"1","hint":"默认系统选曲 BGM · 层 00","label":"デフォルトシステム選曲ＢＧＭレイヤー00","duration":21.7,"bytes":1004154,"sha256":"87964c523b62f9493dfafe6a925bf76a9daa89749827c31ceeb2472c9259220a"}]},{"id":"A11","role":"primary","resources":[{"path":"data/sound/system/0/syssd_bgm_default_l1.sd9","name":"syssd_bgm_default_l1","dir":"0","hint":"默认系统选曲 BGM · 层 01","label":"デフォルトシステム選曲ＢＧＭレイヤー01","duration":21.943,"bytes":1015418,"sha256":"087679342a4e3ad4b81e5a6acaff96ef19e4f074022be2c6cb0b460dbef503a2"}]},{"id":"A12","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_l1.sd9","name":"syssd_bgm_default_l1","dir":"1","hint":"默认系统选曲 BGM · 层 01","label":"デフォルトシステム選曲ＢＧＭレイヤー01","duration":21.7,"bytes":1004154,"sha256":"20dfcaf954061d1fe6488825ecc6e2e41a5a5ef07c6fb4bad6967d05741abfca"}]},{"id":"A13","role":"primary","resources":[{"path":"data/sound/system/0/syssd_bgm_default_l2.sd9","name":"syssd_bgm_default_l2","dir":"0","hint":"默认系统选曲 BGM · 层 02","label":null,"duration":22.629,"bytes":1047162,"sha256":"e3e83e0a6251106b87d3c1eeebf6812fa9d3549d005480eb2525d590edb8b330"}]},{"id":"A14","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_l2.sd9","name":"syssd_bgm_default_l2","dir":"1","hint":"默认系统选曲 BGM · 层 02","label":null,"duration":23.055,"bytes":1066874,"sha256":"bde0acd06967041e19795e979a608abaa9d2a91a16030efa9b6a1de1c8da9a36"}]},{"id":"A15","role":"primary","resources":[{"path":"data/sound/system/0/syssd_bgm_default_l3.sd9","name":"syssd_bgm_default_l3","dir":"0","hint":"默认系统选曲 BGM · 层 03","label":null,"duration":21.943,"bytes":1015418,"sha256":"0ff4de0706d5b3bf36ba0d06db5058736d221e640a93cff644a12475a6189734"}]},{"id":"A16","role":"primary","resources":[{"path":"data/sound/system/1/syssd_bgm_default_l3.sd9","name":"syssd_bgm_default_l3","dir":"1","hint":"默认系统选曲 BGM · 层 03","label":null,"duration":21.7,"bytes":1004154,"sha256":"fa75888e9e88c366c79086dd389b954e7085d9c1dad20fc808b3dbf794c46c54"}]},{"id":"B01","role":"preview","resources":[{"path":"data/sound/system/1/syssd_bgm_default_standard_preview.sd9","name":"syssd_bgm_default_standard_preview","dir":"1","hint":"STANDARD 模式选曲 BGM · preview 变体","label":"デフォルトシステム選曲ＢＧＭ STANDARD preview","duration":24.273,"bytes":1123194,"sha256":"571a33b3a45574bc273de899e10efa1f8ff398cd58a7e24da96bc42a4ed013b2"}]},{"id":"B02","role":"preview","resources":[{"path":"data/sound/system/1/syssd_bgm_default_free_preview.sd9","name":"syssd_bgm_default_free_preview","dir":"1","hint":"FREE 模式选曲 BGM · preview 变体","label":"デフォルトシステム選曲ＢＧＭ FREE preview","duration":25.778,"bytes":1192826,"sha256":"cbe7048f6e66c7b0268fb3ca5ab14b0d3a992101c6f8c2ad8878bdae3f2d841e"}]},{"id":"B03","role":"preview","resources":[{"path":"data/sound/system/1/syssd_bgm_default_p_free_preview.sd9","name":"syssd_bgm_default_p_free_preview","dir":"1","hint":"P-FREE 模式选曲 BGM · preview 变体","label":"デフォルトシステム選曲ＢＧＭ P-FREE preview","duration":27.681,"bytes":1280890,"sha256":"c80d8d2e71773041e965f5f900788d771d5ebc2905e1460f9cc0d34600e9f627"}]},{"id":"B04","role":"preview","resources":[{"path":"data/sound/system/1/syssd_bgm_default_hazard_preview.sd9","name":"syssd_bgm_default_hazard_preview","dir":"1","hint":"HAZARD 模式选曲 BGM · preview 变体","label":"デフォルトシステム選曲ＢＧＭ HAZARD preview","duration":29.236,"bytes":1352826,"sha256":"50583d4402e59b4277a6cfc01b9dd195988dea4e03ef1996bffd2e42dc81b81d"}]},{"id":"B05","role":"preview","resources":[{"path":"data/sound/system/1/syssd_bgm_default_dani_preview.sd9","name":"syssd_bgm_default_dani_preview","dir":"1","hint":"段位认定模式选曲 BGM · preview 变体","label":"デフォルトシステム選曲ＢＧＭ 段位認定 preview","duration":25.003,"bytes":1156986,"sha256":"ffb07cb5026d04d73c4bcde0de696977925c3cd97b864ba7180bf9c5408ae7eb"},{"path":"data/sound/system/1/syssd_bgm_default_p_dani_preview.sd9","name":"syssd_bgm_default_p_dani_preview","dir":"1","hint":"P-段位认定相关条目 · preview 变体","label":null,"duration":25.003,"bytes":1156986,"sha256":"22caedfeb3100441168d8320fed9c625e4350a2c6c8f0b1368b12adf43085a37"}]},{"id":"B06","role":"preview","resources":[{"path":"data/sound/system/1/syssd_bgm_default_stepup_preview.sd9","name":"syssd_bgm_default_stepup_preview","dir":"1","hint":"STEPUP 模式选曲 BGM · preview 变体","label":"デフォルトシステム選曲ＢＧＭ STEPUP preview","duration":29.236,"bytes":1352826,"sha256":"9b9231696a6dab97eeb104eafe5dd9b62212f74313343a4106bd266de2c31e9f"},{"path":"data/sound/system/1/syssd_bgm_default_p_stepup_preview.sd9","name":"syssd_bgm_default_p_stepup_preview","dir":"1","hint":"P-STEPUP 相关条目 · preview 变体","label":null,"duration":29.236,"bytes":1352826,"sha256":"d41bf8c65b64873f1e569c67b2e33f45e231de9ed00fb85ac470af1e684ef7ec"}]},{"id":"B07","role":"preview","resources":[{"path":"data/sound/system/1/syssd_bgm_default_arena_preview.sd9","name":"syssd_bgm_default_arena_preview","dir":"1","hint":"ARENA 模式选曲 BGM · preview 变体","label":"デフォルトシステム選曲ＢＧＭ ARENA preview","duration":23.072,"bytes":1067642,"sha256":"7fbeba76dfed3e755df1b5fd7b994edcc5cc80d4e2efa87ae9f9e20374aaee72"},{"path":"data/sound/system/1/syssd_bgm_default_bpl_battle_preview.sd9","name":"syssd_bgm_default_bpl_battle_preview","dir":"1","hint":"BPL BATTLE 模式选曲 BGM · preview 变体","label":"デフォルトシステム選曲ＢＧＭ BPL BATTLE preview","duration":23.072,"bytes":1067642,"sha256":"9863f41dc5f7245f0cb6d87bcca8232fc856f79a239c0749821e347d9e5575eb"},{"path":"data/sound/system/1/syssd_bgm_default_p_arena_preview.sd9","name":"syssd_bgm_default_p_arena_preview","dir":"1","hint":"P-ARENA 相关条目 · preview 变体","label":null,"duration":23.072,"bytes":1067642,"sha256":"a2d7281bcbef5766280ada840ba7809851a8a99c89028f497593488493de027e"}]}]};</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.AUDITION_DATA, dec = window.IidxAdpcm;
+  var fileInput = document.getElementById("folder-input"), pickBtn = document.getElementById("pick-folder");
+  var sourceStatus = document.getElementById("source-status"), stopBtn = document.getElementById("stop-all");
+  var wanted = new Set(); DATA.groups.forEach(function (g) { g.resources.forEach(function (r) { wanted.add(r.path); }); });
+  var localFiles = new Map(), states = new Map();
+  function setSource(text, kind) { sourceStatus.textContent = text; sourceStatus.className = "source-status" + (kind ? " " + kind : ""); }
+  function userError(message) { var e = new Error(message); e.userFacing = true; return e; }
+  function setCard(st, text, kind) { st.status.textContent = text; st.status.className = "status" + (kind ? " " + kind : ""); }
+  function refreshLabel(st) { if (st.loading) return; st.btn.textContent = st.loaded ? (st.audio.paused ? "播放 / Play" : "暂停 / Pause") : "载入并播放 / Load & play"; }
+  DATA.groups.forEach(function (g) {
+    var card = document.getElementById(g.id), btn = card.querySelector(".load-btn");
+    states.set(g.id, { id: g.id, group: g, audio: card.querySelector("audio"), btn: btn, status: document.getElementById("status-" + g.id), loading: false, loaded: false, url: "" });
+  });
+  function resetPlayers() {
+    states.forEach(function (st) { st.audio.pause(); st.audio.removeAttribute("src"); st.audio.hidden = true; try { st.audio.load(); } catch (e) {} if (st.url) URL.revokeObjectURL(st.url); st.url = ""; st.loaded = false; st.loading = false; st.btn.disabled = false; st.btn.textContent = "载入并播放 / Load & play"; setCard(st, "尚未载入 · Not loaded", ""); });
+  }
+  fileInput.addEventListener("change", function () {
+    var selected = new Map(), files = fileInput.files || [], marker = "data/sound/system/";
+    for (var i = 0; i < files.length; i++) {
+      var rel = (files[i].webkitRelativePath || files[i].name).replace(/\\/g, "/"), at = rel.lastIndexOf("/" + marker), key = "";
+      if (at >= 0) key = rel.slice(at + 1); else if (rel.indexOf(marker) === 0) key = rel;
+      if (wanted.has(key)) selected.set(key, files[i]);
+    }
+    if (!selected.size) { setSource("所选文件夹中没有找到候选文件。请选择游戏根目录，或其中的 data 文件夹。 / No candidates found. Choose the game root or its data folder.", "error"); fileInput.value = ""; return; }
+    localFiles = selected; resetPlayers();
+    setSource("已从你的文件夹识别 " + selected.size + " / " + wanted.size + " 个候选文件。 / Found " + selected.size + " of " + wanted.size + " candidate files in your folder.", selected.size === wanted.size ? "ok" : "error");
+  });
+  pickBtn.addEventListener("click", function () { fileInput.click(); });
+  function localFileStatus() {
+    if (location.protocol === "file:") return "直接双击打开时，浏览器不允许自动读取旁边的 data 文件夹。请点右侧按钮，选择你的游戏根目录或 data 文件夹。 / When opened directly from disk, choose your game root or its data folder.";
+    return "如果页面与 data 文件夹都在游戏根目录下，可先直接点卡片尝试读取；若读取失败，请选择 data 文件夹。 / If this page sits beside data, try a card directly; otherwise choose the data folder.";
+  }
+  setSource(localFileStatus(), "");
+  function refreshLabelAll() { states.forEach(refreshLabel); }
+  states.forEach(function (st) {
+    st.btn.addEventListener("click", async function () {
+      var g = st.group, first = g.resources[0];
+      if (st.loading) return;
+      if (st.loaded) {
+        if (st.audio.paused) { st.audio.play().catch(function () { refreshLabel(st); }); } else st.audio.pause();
+        return;
+      }
+      if (!localFiles.size && location.protocol === "file:") {
+        if (!("webkitdirectory" in fileInput)) { setCard(st, "此浏览器不支持选择文件夹，请改用最新版 Edge 或 Chrome。 / Folder selection is unavailable; use a current Edge or Chrome.", "error"); return; }
+        setSource("请先选择游戏根目录或 data 文件夹。 / Choose the game root or its data folder first.", "error"); fileInput.click(); return;
+      }
+      st.loading = true; st.btn.disabled = true; st.btn.textContent = "解码中… / Decoding…"; setCard(st, "正在读取并解码本机文件… / Reading and decoding your local file…", "busy");
+      try {
+        var bytes = null, file = localFiles.get(first.path);
+        if (file) { bytes = await file.arrayBuffer(); }
+        else if (location.protocol === "http:" || location.protocol === "https:") {
+          var response = null;
+          try { response = await fetch(first.path, { cache: "no-store" }); } catch (e) { response = null; }
+          if (!response || !response.ok) throw userError("无法通过相对路径读取 " + first.path + "。请把 audition.html 放在游戏根目录并用本地 HTTP 服务打开；或点“选择”按钮指定 data 文件夹。 / Could not fetch " + first.path + " relative to this page. Put audition.html at the game root and serve it locally, or choose the data folder.");
+          bytes = await response.arrayBuffer();
+        } else { throw userError("请先选择游戏根目录或 data 文件夹，页面才有权限读取你的游戏文件。 / Choose the game root or its data folder first so the page can read your own files."); }
+        await new Promise(function (resolve) { setTimeout(resolve, 0); });
+        setCard(st, "正在解码 MS-ADPCM 波形… / Decoding the MS-ADPCM waveform…", "busy");
+        var started = performance.now(), decoded = dec.decodeSd9(new Uint8Array(bytes));
+        var wav = dec.pcmToWav(decoded.pcm, decoded.channels, decoded.sampleRate);
+        st.url = URL.createObjectURL(new Blob([wav], { type: "audio/wav" })); st.loaded = true; st.audio.src = st.url; st.audio.hidden = false; st.audio.load();
+        setCard(st, "已在本机解码：" + decoded.frames.toLocaleString() + " 帧 · " + decoded.sampleRate + " Hz · " + (decoded.channels === 2 ? "立体声 / stereo" : "单声道 / mono") + " · " + Math.round(performance.now() - started) + " ms。音频没有上传。", "ok");
+        st.audio.play().catch(function (e) { if (e && e.name === "NotAllowedError") setCard(st, "已解码完成，请点播放器或播放按钮开始。 / Decoded — press play to listen.", "ok"); });
+      } catch (e) {
+        st.loading = false; st.loaded = false; st.btn.disabled = false; refreshLabel(st);
+        if (e && e.userFacing) setCard(st, e.message, "error"); else setCard(st, "解码失败 / Decode failed: " + (e && e.message ? e.message : String(e)), "error");
+        return;
+      }
+      st.loading = false; st.btn.disabled = false; refreshLabel(st);
+    });
+    st.audio.addEventListener("play", function () { states.forEach(function (other) { if (other !== st && !other.audio.paused) other.audio.pause(); }); refreshLabel(st); });
+    st.audio.addEventListener("pause", function () { refreshLabel(st); });
+    st.audio.addEventListener("ended", function () { refreshLabel(st); });
+    st.audio.addEventListener("error", function () { if (st.loaded && st.audio.error) { setCard(st, "浏览器无法播放已解码的数据。 / The browser could not play the decoded audio.", "error"); refreshLabel(st); } });
+  });
+  stopBtn.addEventListener("click", function () { states.forEach(function (st) { st.audio.pause(); if (st.loaded) st.audio.currentTime = 0; }); refreshLabelAll(); });
+})();
+
+</script>
+</body></html>

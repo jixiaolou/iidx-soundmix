@@ -1,0 +1,24 @@
+# Build and test outputs
+/build/
+*.obj
+*.exp
+*.lib
+*.pdb
+*.ilk
+*.log
+
+# Never commit game audio or locally generated audition caches
+*.sd9
+*.2dx
+*.mp3
+*.wav
+*.ogg
+*.flac
+/tools/preview/
+/tools/cache/
+/local/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
