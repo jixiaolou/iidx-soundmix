@@ -14,7 +14,8 @@ if (gameRoot && !haveGame) { console.error(`ERROR: no data/sound/system/0 under 
 const optional = haveGame ? ["--game-root", gameRoot] : [];
 const steps = [
   ["build DLL and test harnesses", "cmd.exe", ["/d", "/c", "tests\\build_tests.bat"]],
-  ["configuration, path policy and DSP unit tests", path.join(project, "build", "test_core.exe"), [project, ...(haveGame ? [gameRoot] : [])]],
+  ["browser gain model, mode separation and generated INI", process.execPath, [path.join(project, "tests", "test_mix_model.mjs")]],
+  ["configuration, generated INI parsing, path policy and DSP unit tests", path.join(project, "build", "test_core.exe"), [project, ...(haveGame ? [gameRoot] : [])]],
   ["bilingual INI presets and active defaults", process.execPath, [path.join(project, "tests", "test_ini_presets.mjs"), ...optional]],
   ["in-page SD9 decoder and audition metadata", process.execPath, [path.join(project, "tests", "test_audition.mjs"), ...optional]],
   ["independent decoded-audio ratios", process.execPath, [path.join(project, "tests", "verify_audio.mjs"), ...optional]],

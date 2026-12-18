@@ -2,9 +2,11 @@
 
 [简体中文](#中文说明) · [English](#english)
 
-一个面向 **Spice2x** 的本地原生音量插件：按游戏资源的相对路径，降低指定 SD9 系统 BGM 的音量，并把处理后的副本交给已有的 **LayeredFS** 加载。默认只压低 **A13** 与 **A15** 两段候选到 **30%**，其余候选以注释预设的形式附在配置里。
+**项目主页 / Homepage:** https://jixiaolou.github.io/iidx-soundmix/ · **在线试听与调音 / Online tuner:** https://jixiaolou.github.io/iidx-soundmix/tools/audition.html · [下载 v0.2.0](release/iidx-soundmix-v0.2.0.zip)
 
-A native per-resource volume hook for **Spice2x**. It attenuates selected SD9 system music, writes same-sized copies under LayeredFS, and leaves the original game files untouched. The shipped default enables only candidates **A13** and **A15**, both at **30%**.
+一个面向 **Spice2x** 的本地原生音量插件：按游戏资源的相对路径，降低指定 SD9 系统 BGM 的音量，并把处理后的副本交给已有的 **LayeredFS** 加载。默认只压低 **A13** 与 **A15** 两段候选到 **30%**，其余候选以注释预设的形式附在配置里。配套的浏览器工具可在本机试听、用滑块调增益、生成并写入自己的 INI；仓库不附带游戏音频。
+
+A native per-resource volume hook for **Spice2x**. It attenuates selected SD9 system music, writes same-sized copies under LayeredFS, and leaves the original game files untouched. The shipped default enables only candidates **A13** and **A15**, both at **30%**. A browser companion reads your own game files locally, previews the same gain rule, and generates or writes a new INI; no game audio is bundled.
 
 ---
 
@@ -12,20 +14,20 @@ A native per-resource volume hook for **Spice2x**. It attenuates selected SD9 sy
 
 ### 这个仓库包含什么
 
-- **可直接安装的 v0.1.0 成品**：[发行压缩包](release/iidx-soundmix-v0.1.0.zip)，校验值见 [SHA256SUMS.txt](release/SHA256SUMS.txt)。ZIP 内有 DLL、双语 INI、预先建好的 LayeredFS 空目录标记，以及可选的本地试听页。
+- **可直接安装的 v0.2.0 成品**：[发行压缩包](release/iidx-soundmix-v0.2.0.zip)，校验值见 [SHA256SUMS.txt](release/SHA256SUMS.txt)。ZIP 内有 DLL、双语 INI、预先建好的 LayeredFS 空目录标记，以及新的本地试听与调音页；`v0.1.0` 保留为早期版本。
+- **简洁项目主页与在线工具**：[index.html](index.html) 是纯静态主页，[tools/audition.html](tools/audition.html) 是单文件、无外部资源的试听与增益调校页（GitHub Pages 从 `main` 分支根目录发布）。
 - **完整源码与独立构建脚本**：[src/](src/)、[build.bat](build.bat)。无需旧游戏目录里的工程文件。
 - **注释预设齐全的 INI**：[iidx-soundmix.ini](iidx-soundmix.ini)。仅 A13、A15 实际生效。
-- **读取你自己游戏文件的试听页**：[tools/audition.html](tools/audition.html)。仓库和 ZIP **都不包含任何游戏音频或 MP3**。
-- **许可与第三方说明**：[LICENSE](LICENSE) 为 GPL-3.0；[third_party/spice-sdk/NOTICE.md](third_party/spice-sdk/NOTICE.md) 记录未修改的 Spice SDK 头文件来源。
+- **许可与第三方说明**：[LICENSE](LICENSE) 为 GPL-3.0-only；[third_party/spice-sdk/NOTICE.md](third_party/spice-sdk/NOTICE.md) 记录未修改的 Spice SDK 头文件来源。
 
-> 当前验证到 C++ 核心与配置、真实 A13/A15 的独立解码比对、SDK 宿主的启动与清理流程，以及浏览器中读取本机文件的解码播放。不同 Spice2x 构建、其他游戏版本和实机听感仍需按下方步骤在你的环境确认。
+> 仓库与所有发行包 **都不包含任何游戏音频、MP3 或抽出的声音文件**。已自动验证 C++ 核心与配置、原生生成结果、浏览器在 8 个增益档位与原插件的逐样本一致性、INI 生成/解析/写入、SDK 宿主启动清理，以及真实 Chrome 中的滑块/模式/导出交互。不同 Spice2x 构建、其他游戏版本和实机听感仍需按下方步骤在你的环境确认。
 
 ### 安装到游戏根目录
 
 这里的“游戏根目录”指包含 `data` 文件夹、启动程序和 Spice2x 文件的目录。
 
-1. 下载并解压 [iidx-soundmix-v0.1.0.zip](release/iidx-soundmix-v0.1.0.zip)。
-2. 把压缩包里的 `iidx-soundmix.dll`、`iidx-soundmix.ini` 和整个 `data_mods` 文件夹复制到游戏根目录。希望试听时可以同时复制 `audition.html`。保留 ZIP 里的 `LICENSE` 即可。
+1. 下载并解压 [iidx-soundmix-v0.2.0.zip](release/iidx-soundmix-v0.2.0.zip)。
+2. 把压缩包里的 `iidx-soundmix.dll`、`iidx-soundmix.ini` 和整个 `data_mods` 文件夹复制到游戏根目录。希望离线试听时可以同时把包内的 `audition.html` 放在游戏根目录、与 `data` 同级。保留 ZIP 里的 `LICENSE` 即可。想使用自己调出的音量时，把工具生成的 INI 保存为游戏根目录的 `iidx-soundmix.ini`（覆盖前先备份原有的预设注释）。
 3. 确认 `data_mods/000_iidx-soundmix/.keep` 存在。这个已存在的目录能保证 LayeredFS 在插件首次运行前就把它纳入扫描；不要只复制 DLL 和 INI 而漏掉目录。
 4. 在游戏根目录打开 `spicecfg.exe`，进入 `Common` → `Inject DLL Hooks (-k)`。
 5. 点击该项的值进入编辑，**保留已有条目**，在末尾追加 `||iidx-soundmix.dll`。若这一项原本为空，只填 `iidx-soundmix.dll` 即可。确认后保存。
@@ -71,15 +73,20 @@ data/sound/system/0/syssd_bgm_default_l3.sd9 = 30
 - 处理后副本写到 `data_mods/000_iidx-soundmix/`，由 `ifs_hook.dll` 的 LayeredFS 覆盖加载。原版 `data/sound/...` 文件不改写；配置文件缺失或不可读时移除插件此前托管的输出。不会处理 `.2dx`、其他编码或非系统音资源。
 - 百分比是目标增益，但极低值受 ADPCM 量化步长限制。30% 实测很接近目标；个位数百分比可能比名义值更响，这不等于故障。参见下方验证数据。
 
-### 用本地试听页确认“是哪一段”
+### 在线试听、调增益并生成自己的 INI
 
-仓库不再提供抽出的 MP3，也不做静态网站。`tools/audition.html` 是一个单文件、无外部资源的本地工具：23 张卡片对应 27 个资源名（16 个主候选，加上 11 个 preview 文件合成为 7 段唯一声音）。它会在你播放时才读取自己的游戏文件，在浏览器里把 SD9/ADPCM 解码为内存中的 PCM，再交给原生播放器；不会上传或写入任何内容。
+**在线入口：** <https://jixiaolou.github.io/iidx-soundmix/tools/audition.html>。也可以用发行 ZIP 自带的新版 `audition.html` 离线打开。页面是单个自包含 HTML，不请求外部脚本、字体、统计或音频；23 张卡片对应 27 个资源路径（16 个主候选，加上 11 个 preview 文件合成为 7 段唯一声音）。仓库、ZIP 与静态站点均不托管任何抽出的 MP3/游戏音频。
 
-1. 把 `tools/audition.html` 复制到游戏根目录，与 `data` 文件夹同级，然后推荐用当前版本的 Chrome 或 Edge 打开。
-2. 直接双击时，浏览器出于本地文件安全限制不会自动读取相邻的 `data`。点页面上的 **“选择 data 文件夹 / Choose data folder”**，选择游戏根目录，或选择其中的 `data` 文件夹。页面会按 `data/sound/system/…` 后缀匹配你的文件，识别出 27 / 27 个候选。
-3. 点某张卡的 **“载入并播放”**。首次只读取和解码这一段；成功后显示原生播放器与帧数信息。一次只会播放一段；“停止全部”会暂停并回到开头。若文件不全或格式不符，只影响对应卡片并显示错误。
+1. **授权自己的文件。** 在线页面不能扫描磁盘：点 **“选择 data 文件夹”**，选择游戏根目录或其中的 `data` 文件夹；页面只从你授权的选择中按 `data/sound/system/…` 后缀匹配，应识别 27 / 27 个候选。直接双击离线页时同样选择文件夹。若离线页放在游戏根目录、通过本机 `http://localhost` / `127.0.0.1` 提供，点卡片可按相对路径读取；远程 GitHub Pages 页面不会尝试从站点抓取 `data/...`，也不会上传文件。
+2. **先试听。** 点卡片上的 **“载入并播放”** 才会读取并解码该段，成功后出现原生播放器与帧数信息。同一时间只播放一段；“停止全部”暂停并回到开头。文件缺失或格式不符只影响对应卡片并显示错误。
+3. **选择滑块模式。** “本地调音台”提供两个互斥开关：
+   - **统一 / Unified：** 只显示并启用一个总滑块，作用于全部 27 个候选，初始 30%。生成 INI 时把全部 27 项都写成该值（即使选 100% 也写出全部条目，100 不衰减）。
+   - **单独 / Individual：** 每张卡片下方、每个候选资源各有自己的滑块（27 个，含 B05–B07 的同段备选资源）。初始沿用发布默认：A13、A15 为 30%，其余 25 项为 100%（原始音量）；只把低于 100% 的项写入生成 INI，因此默认仍是两条。
+   - 两模式各自保留设置，来回切换不会把统一值覆盖到单独列表，反之亦然；“恢复当前模式默认”只重置正在使用的模式。
+4. **调整并试听。** 滑块范围是整数 1–100，输出值就是写入 INI 的百分比。数值低于 100 时，浏览器以与原插件的 `ApplySd9Gain` 相同规则缩放每个压缩块的 int16 delta 和两个预热样本（相同整数舍入与限幅），再解码为内存中的 PCM WAV；100% 保持原始解码。拖动时数值与 INI 预览即时变化；停止拖动后会按最新增益重新解码，已载入的试听段会刷新，并尝试保留原播放位置/播放状态（浏览器自动播放策略可能要求你再点一次播放器）。
+5. **预览、写入或下载。** 展开“查看生成的 INI 实时预览”可看最终内容；这是独立的 UTF‑8、CRLF、带双语注释的新配置，不保留旧 INI 中的预设或手写注释。生成时统一模式含 27 条，单独模式只含 1–99 的项（全部调到 100 时是合法的空 `[Volumes]`）。点 **“写入 INI 文件…”** 后由 Chrome/Edge 的保存选择器让你决定文件名和位置；页面只在你的明确授权下调用 `createWritable()` → 写入 → `close()`，取消或失败不会谎称保存，也不会自动覆盖游戏文件。若浏览器不支持该 API，会提示并改用“下载 INI”；也可以随时直接下载。要用于插件，选择游戏根目录并确认写入 `iidx-soundmix.ini`（覆盖前自行备份原预设文件），然后重启游戏。
 
-不需要安装 Python 或 Node。若游戏目录与页面都在本地 HTTP 服务的根下，也可以自动按相对路径 `data/sound/...` 读取；这时页面顶部会提示可直接点卡片。否则用上面的文件夹选择即可。本地解码由页面内嵌的纯 JavaScript 实现，测试已对 A13/A15 与原版 FFmpeg 解码逐样本一致，并实测浏览器通过 Blob 播放。
+页面不把滑块值或音频写入 Cookie、本地存储或远端；音频与配置只在当前页面内存中处理。在线工具不需要 Python 或 Node；测试使用本机 Chrome、本地 HTTP 页和真实游戏文件完成，未启动任何自动下载或上传服务。
 
 ### 从源码构建与测试
 
@@ -92,8 +99,8 @@ node tests\run_all.mjs --game-root "E:\contents\contents"
 ~~~
 
 - `build.bat` 只读取本仓库的 `src`、`third_party` 并生成 `build\iidx-soundmix.dll`；不向任何游戏目录复制文件。
-- 不传 `--game-root` 也可以运行，可移植的构建、配置、路径、DSP 与页面静态检查会运行，真实音频用例显示跳过。也可设环境变量 `IIDX_GAME_ROOT`。测试只读取你的游戏文件，生成的测试输入/输出都在被忽略的 `build\` 下，绝不受版本控制。
-- 测试包括 C++ 核心/配置/路径、真实 A13/A15、由测试 DLL 产生的覆盖副本、宿主生命周期、HTML 内嵌解码器，以及独立 FFmpeg RMS 比对。发行 DLL 就是从此仓库源码重新构建的 x64 原生二进制；页面和仓库均不打包测试音频。
+- 不传 `--game-root` 也可以运行，可移植的构建、配置、路径、DSP、增益模型/INI 与页面静态检查会运行，真实音频用例显示跳过。也可设环境变量 `IIDX_GAME_ROOT`。测试只读取你的游戏文件，生成的测试输入/输出都在被忽略的 `build/` 下，绝不受版本控制。
+- 新增 `tests/test_mix_model.mjs`：验证统一/单独初值、模式切换保值、1–100 边界、CRLF/唯一有序条目、默认仅 A13/A15、统一 27 条与空配置，并生成独立 INI 夹具；`test_core.exe` 用真正的 C++ 解析器/路径归一化读取这些夹具。`test_audition.mjs` 除独立 FFmpeg 外，还把浏览器解码结果与原插件输出在 A13、A15 的 `1/10/20/30/50/57/99/100` 八个整数增益上逐字节核对。完整套件还包含真实 A13/A15 原版、由测试 DLL 产生的覆盖副本、宿主生命周期及独立 FFmpeg RMS 比对。发行 DLL 从此仓库源码重建为 x64 原生二进制；页面、站点与仓库均不分发测试音频。
 
 ### 已验证的数据
 
@@ -102,10 +109,13 @@ node tests\run_all.mjs --game-root "E:\contents\contents"
 | A13 原版解码 | 997,960 帧/声道，双声道 44,100 Hz；页面 JS 与 FFmpeg PCM 逐字节一致，3,991,840 字节 |
 | A15 原版解码 | 967,704 帧/声道，双声道 44,100 Hz；逐字节一致，3,870,816 字节 |
 | 页面候选 | 23 张卡/27 个资源路径；在游戏文件中找到 27/27；23 个代表音轨全部解码成功 |
+| 浏览器增益保真 | A13、A15 在 1%、10%、20%、30%、50%、57%、99%、100% 共 16 个用例：页面 JS 的 PCM 与原生插件输出经 FFmpeg 解码后的 PCM **逐字节完全一致** |
 | 30% 输出/原版 RMS 比 | A13 `0.29931`；A15 `0.29710` |
 | 其余档位（独立 FFmpeg） | 20% 约 0.1987–0.2029；50% 约 0.4987–0.4993；1% 与 10% 受量化影响，仍比原声轻 |
 | 宿主与清理 | 默认生成两份与核心测试输出哈希相同的副本；100、缺失 INI、无效输入时正确清理或拒绝，均不崩溃 |
-| 实际浏览器 | 页面零外部引用、未载入时播放器隐藏；本机文件模式解码 A13 约 46 ms、A15 约 29 ms；后一段开始前一段暂停；停止全部回到 0 |
+| 生成的 INI | 纯模型与原生解析通过：默认单独 2 条（A13/A15=30）；自定义 3 条保留 1、57、99；空单独配置 0 条合法；统一 30/100 各解析为全部 27 条；仅 UTF‑8 注释、无音频或外链 |
+| 真实 Chrome 交互（本机 HTTP） | 初始单独模式显示 27 个滑块、A13/A15=30、预览 2 条；切到统一只显示 1 个滑块，预览变 27 条；改统一为 57 后已载入 A13 自动按 57% 重解码，切回单独仍保存 A13=50 且重解码为 50%；重置恢复默认 |
+| 文件写入 | Chrome 中模拟已授权的保存句柄：实际 `write(Blob)` 收到最终页面的 903 字节 UTF‑8，与预览逐字符一致且 `close()`；修改配置后显示“未保存最新版本”，取消/写入失败有独立且准确的提示；实际“下载 INI”落到浏览器下载并在磁盘核对内容后清理测试文件；390px 窄视口横向溢出为 0 |
 
 ### 许可证
 
@@ -117,20 +127,20 @@ node tests\run_all.mjs --game-root "E:\contents\contents"
 
 ### What is in this repository
 
-- **Installable v0.1.0 artifacts:** [release/iidx-soundmix-v0.1.0.zip](release/iidx-soundmix-v0.1.0.zip), with its digest in [SHA256SUMS.txt](release/SHA256SUMS.txt). The ZIP contains the DLL, bilingual INI, pre-created LayeredFS marker folder, and the optional local audition page.
+- **Installable v0.2.0 artifacts:** [release/iidx-soundmix-v0.2.0.zip](release/iidx-soundmix-v0.2.0.zip), with its digest in [SHA256SUMS.txt](release/SHA256SUMS.txt). The ZIP contains the DLL, bilingual INI, pre-created LayeredFS marker folder, and the new local audition and gain-tuning page; `v0.1.0` remains available as the earlier release.
+- **Concise project homepage and online tool:** [index.html](index.html) is the static homepage and [tools/audition.html](tools/audition.html) is the self-contained, zero-external-resource audition, gain-tuning and INI export page. GitHub Pages serves them from the `main` branch root.
 - **Complete source and standalone build script:** [src/](src/) and [build.bat](build.bat), with no dependency on the old game-directory project layout.
 - **Annotated INI presets:** [iidx-soundmix.ini](iidx-soundmix.ini). Only A13 and A15 are enabled.
-- **An audition page that reads your own game files:** [tools/audition.html](tools/audition.html). Neither the repository nor the ZIP bundles game audio or MP3 files.
-- **Licence and third-party notice:** [LICENSE](LICENSE) is GPL-3.0; [third_party/spice-sdk/NOTICE.md](third_party/spice-sdk/NOTICE.md) records the source and unmodified status of the bundled Spice SDK header.
+- **Licence and third-party notice:** [LICENSE](LICENSE) is GPL-3.0-only; [third_party/spice-sdk/NOTICE.md](third_party/spice-sdk/NOTICE.md) records the source and unmodified status of the bundled Spice SDK header.
 
-> Verification currently covers the C++ core and configuration, independent decoding of real A13/A15 files, SDK-host loading and cleanup, and browser playback from local files. Other Spice2x builds, other game versions and actual in-game listening still need confirmation in your environment.
+> Neither the repository nor any release package bundles game audio, MP3 files or extracted sounds. Automated checks cover the C++ core and configuration, native outputs, sample-for-sample browser/plugin parity at eight gain levels, INI generation/parsing/writing, SDK-host loading and cleanup, and real Chrome slider, mode and export interactions. Other Spice2x builds, other game versions and actual in-game listening still need confirmation in your environment.
 
 ### Install into the game root
 
 “Game root” here means the directory containing the `data` folder, the game executable and the Spice2x files.
 
-1. Download and extract [iidx-soundmix-v0.1.0.zip](release/iidx-soundmix-v0.1.0.zip).
-2. Copy `iidx-soundmix.dll`, `iidx-soundmix.ini` and the entire `data_mods` folder from the package into the game root. Copy `audition.html` there too if you want local audition. Keep the package's `LICENSE` with your copy.
+1. Download and extract [iidx-soundmix-v0.2.0.zip](release/iidx-soundmix-v0.2.0.zip).
+2. Copy `iidx-soundmix.dll`, `iidx-soundmix.ini` and the entire `data_mods` folder from the package into the game root. For offline audition, you may also put the packaged `audition.html` in the game root beside `data`. Keep the package's `LICENSE` with your copy. To use gains you tuned yourself, save the generated INI as `iidx-soundmix.ini` in the game root (back up the original annotated presets before overwriting them).
 3. Verify that `data_mods/000_iidx-soundmix/.keep` exists. The pre-created folder lets LayeredFS include it before the plugin first runs; do not install only the DLL and INI.
 4. Open `spicecfg.exe` in the game root. Go to `Common` → `Inject DLL Hooks (-k)`.
 5. Click the value to edit it. **Keep the existing entries** and append `||iidx-soundmix.dll` at the end. If the field is empty, enter only `iidx-soundmix.dll`. Confirm and save.
@@ -176,15 +186,20 @@ Uncommenting an alternative while the two defaults remain active makes both grou
 - Processed copies are written under `data_mods/000_iidx-soundmix/` and overlaid by `ifs_hook.dll` through LayeredFS. Original `data/sound/...` files are never rewritten. Missing or unreadable configuration removes overrides previously managed by the plugin. It does not handle `.2dx`, other codecs or unrelated resources.
 - The percentage is a target gain. At very low values ADPCM quantisation dominates; 30% is very close to target, while single-digit settings can sound louder than their nominal percentage. See the measurements below.
 
-### Use the local audition page to identify the right track
+### Audition online, tune gain, and generate your own INI
 
-No extracted MP3 files and no static website are shipped. `tools/audition.html` is one self-contained local file with no external resources. Its 23 cards cover 27 resource names: 16 primary candidates, plus 7 unique preview sounds represented by 11 preview files. It reads your files only when you ask to play one, decodes SD9/ADPCM to in-memory PCM in the browser, then hands a standard PCM WAV to the native player. Nothing is uploaded or written.
+**Online entry point:** <https://jixiaolou.github.io/iidx-soundmix/tools/audition.html>. You can also open the new `audition.html` from the release ZIP offline. It is one self-contained HTML page and requests no external scripts, fonts, analytics or audio. Its 23 cards cover 27 resource paths: 16 primary candidates plus 11 preview files representing 7 unique preview sounds. Neither the repository, ZIP packages nor the static site hosts extracted MP3s or game audio.
 
-1. Copy `tools/audition.html` to the game root, beside `data`, and open it in a current Chrome or Edge window.
-2. When opened by double-click, browser local-file security prevents automatic reading of the neighbouring `data` folder. Press **“选择 data 文件夹 / Choose data folder”** and choose the game root or its `data` folder. Matching uses the relative `data/sound/system/…` suffix and should identify 27 of 27 candidates.
-3. Press **“载入并播放”** on a card. Only that clip is read and decoded on first use; on success the native player and frame count appear. Only one clip plays at a time, and Stop all pauses/resets its current time. Missing files or unsupported input affect only the relevant card and show an error.
+1. **Grant access to your own files.** A hosted page cannot scan your disk. Press **“选择 data 文件夹 / Choose data folder”** and select your game root or its `data` folder. The page matches only the relative `data/sound/system/…` suffix inside the folder you grant and should find 27 of 27 candidates. When opening the offline copy by double-click, use the same folder chooser. If the offline copy sits in the game root and is served from loopback (`http://localhost` or `127.0.0.1`), cards may read relative paths directly. A remote GitHub Pages page never attempts to fetch `data/...` from the site, and nothing is uploaded.
+2. **Audition first.** Press **“载入并播放 / Load & play”** on a card to read and decode that clip on first use. The native player and frame information appear on success. Only one clip plays at a time; Stop all pauses and resets its time. Missing or unsupported files affect only the relevant card and show an error.
+3. **Choose a slider mode.** The Local Tuner has two mutually exclusive buttons:
+   - **Unified:** only one master slider is shown and active. It applies to all 27 candidates and starts at 30%. The generated INI writes all 27 candidates at that value, including 100% (all 27 entries are still written; 100 is unity).
+   - **Individual:** every card has its own slider beneath it for each candidate resource (27 sliders total, including the same-sound alternate resources on B05–B07). Defaults match the shipped INI: A13 and A15 at 30%, the other 25 at 100% (original volume). Only items below 100% are exported, so the default export still contains exactly two lines.
+   - The modes retain separate settings. Switching back and forth never copies the unified value over the individual list or vice versa. “Reset this mode” resets only the active mode.
+4. **Tune and preview.** Sliders use integers 1–100, and the shown number is the percentage written to the INI. Below 100%, the browser applies the same rule as native `ApplySd9Gain`: it scales each compressed block’s signed int16 delta and both warm-up samples with the same integer rounding and clamping, then decodes to in-memory PCM WAV. At 100% it decodes the original unchanged. Values and the INI preview update while dragging. Once dragging settles, loaded clips are re-decoded at the latest gain; the page tries to keep their playback position and playing state (browser autoplay policy may still require you to press the player again).
+5. **Preview, write or download.** Expand “查看生成的 INI 实时预览 / Preview generated INI” to see the final text. It is a fresh standalone UTF‑8, CRLF configuration with bilingual comments; it does not preserve presets or hand-written comments from an older file. Unified output contains 27 entries; Individual output contains only values from 1 to 99 (all at 100 is a valid `[Volumes]` with no overrides). **“写入 INI 文件… / Write INI to file…”** invokes Chrome/Edge’s save picker so you choose the filename and location yourself. Only after that explicit grant does the page call `createWritable()` → write → `close()`. Cancellation or failure is reported honestly, and the page never overwrites game files on its own. Browsers without the API are told to use **Download INI**, which is also always available. To use the settings with the plugin, choose the game root and confirm `iidx-soundmix.ini` (back up the shipped preset annotations first), then restart the game.
 
-No Python or Node installation is needed. If the game files are under the same local HTTP root as this page, it can also fetch the relative `data/sound/...` paths directly and the top status line will say so. Otherwise use folder selection as above. The local decoder is plain JavaScript embedded in the page. Its A13/A15 PCM matches FFmpeg sample-for-sample, and playback from the resulting Blob was exercised in a real Chrome instance.
+Slider values and audio are not written to cookies, local storage or a server; decoding and configuration stay in current page memory. The online tool needs neither Python nor Node. Acceptance ran in real Chrome against a local HTTP page and actual game files; no upload or automatic download service was started.
 
 ### Build and test from source
 
@@ -197,8 +212,8 @@ node tests\run_all.mjs --game-root "E:\contents\contents"
 ~~~
 
 - `build.bat` uses only this repository's `src` and `third_party` and writes `build\iidx-soundmix.dll`. It never copies files into a game installation.
-- The suite also runs without `--game-root`: portable build, configuration, path, DSP and page-static checks run, while real-audio cases report skipped. You can set `IIDX_GAME_ROOT` instead. Tests read your game files, and every generated fixture/output stays under ignored `build\`, never in version control.
-- Checks cover the C++ core, INI and path policy, real A13/A15, exact overrides produced through the test DLL, host lifecycle, the embedded page decoder, and independent FFmpeg RMS comparisons. The release DLL is rebuilt from this repository's source as a native x64 binary. No test audio is included in the repository or package.
+- The suite also runs without `--game-root`: portable build, configuration, path, DSP, gain-model/INI and page-static checks run, while real-audio cases report skipped. You can set `IIDX_GAME_ROOT` instead. Tests read your game files, and every generated fixture/output stays under ignored `build/`, never in version control.
+- `tests/test_mix_model.mjs` verifies unified/individual defaults, separate state, 1–100 bounds, CRLF, unique ordered entries, the two-line default, 27-line unified output and a valid empty config, and emits independent INI fixtures. The real C++ parser and path normaliser in `test_core.exe` consume those fixtures. `test_audition.mjs` additionally compares browser decoding with native-plugin outputs for A13 and A15 at eight integer gains: `1/10/20/30/50/57/99/100`, byte-for-byte after FFmpeg reference decoding. The full suite also includes real originals, overrides produced through the test DLL, host lifecycle and independent FFmpeg RMS checks. The release DLL is rebuilt from this repository as a native x64 binary; the page, site and repository ship no test audio.
 
 ### Measured results
 
@@ -207,10 +222,13 @@ node tests\run_all.mjs --game-root "E:\contents\contents"
 | Original A13 decoded by page JS | 997,960 frames/channel, stereo 44,100 Hz; byte-identical to FFmpeg PCM, 3,991,840 bytes |
 | Original A15 decoded by page JS | 967,704 frames/channel, stereo 44,100 Hz; byte-identical, 3,870,816 bytes |
 | Page candidates | 23 cards / 27 resource paths; 27/27 found in game data; all 23 representative sounds decoded |
+| Browser gain fidelity | A13 and A15 at 1%, 10%, 20%, 30%, 50%, 57%, 99% and 100%: 16 cases in total; page JS PCM is **byte-for-byte identical** to FFmpeg-decoded output from the native plugin |
 | 30% output/original RMS ratio | A13 `0.29931`; A15 `0.29710` |
 | Other levels, independent FFmpeg | 20% about 0.1987–0.2029; 50% about 0.4987–0.4993; 1% and 10% are affected by quantisation but remain quieter than original |
 | Host and cleanup | Defaults produce two overrides with the same hashes as core-test output; value 100, missing INI and invalid input clean up or reject without crashing |
-| Real browser | Zero external page references; native players hidden until loaded; local-file mode decoded A13 in about 46 ms and A15 in about 29 ms; starting the second paused the first; Stop all reset both to zero |
+| Generated INI | Pure model and native parser pass: default Individual exports two entries (A13/A15 = 30); custom Individual keeps three entries at 1, 57 and 99; empty Individual is valid with zero entries; Unified 30/100 each parse as all 27 entries; UTF‑8 comments only, no audio or URLs |
+| Real Chrome interaction (local HTTP) | Initial Individual mode shows 27 sliders, A13/A15 at 30, two preview entries. Unified shows exactly one slider and 27 preview entries. Changing Unified to 57 re-decodes loaded A13 at 57%; switching back preserves Individual A13 = 50 and re-decodes it at 50%. Reset restores that mode’s defaults |
+| File writing | With an authorized save handle in Chrome, `write(Blob)` receives the final page’s exact 903-byte UTF‑8 preview and `close()` is called. Changing settings afterward warns that the latest version is unsaved. Cancellation and write failure have distinct, truthful messages. A real Download INI completed on disk; its readable contents were checked as the generated default before removing the test artifact. Zero horizontal overflow at a 390 px viewport |
 
 ### Licence
 
